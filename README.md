@@ -87,6 +87,43 @@ SDA (blue)  -> GPIO4 (Pin 6) (I2C0 SDA)
 
 The ADXL345 is a small, thin, low power, 3-axis accelerometer with high resolution (13-bit) measurement at up to ±16 g. Digital output data is formatted as 16-bit twos complement and is accessible through either an SPI (3- or 4-wire) or I2C digital interface.
 
+#### pn532_uid_i2c
+
+Reads the UID, ATQA and SAK of an ISO14443A card with a PN532 NFC module over I2C0 using Embassy. The `pn532` crate is blocking, so the example uses embassy-rp's blocking I2C. This example is configured for devices on `I2C0` with an address of `0x24`.
+
+```bash
+cargo run --example pn532_uid_i2c
+```
+
+**Wiring with Qwiic:**
+
+```
+     PN532 -> RPi Pico 2
+----------    --------------
+GND (black) -> GND
+VCC (red)   -> 3.3V
+SCL (yellow)-> GPIO5 (Pin 7) (I2C0 SCL)
+SDA (blue)  -> GPIO4 (Pin 6) (I2C0 SDA)
+```
+
+Set the module's mode switches to I2C (channel 1 ON, channel 2 OFF) and power-cycle it. The module keeps its state across Pico resets, so power-cycle it (unplug the Qwiic cable) after an interrupted run. See the header of the example for more troubleshooting notes.
+
+#### pn532_ntag_i2c
+
+Dumps an NTAG21x tag and decodes its NDEF records with a PN532 NFC module over I2C0 using Embassy. Set `WRITE_URI` to `true` to write a URI record. Wiring is the same as `pn532_uid_i2c`.
+
+```bash
+cargo run --example pn532_ntag_i2c
+```
+
+#### pn532_mifare_classic_i2c
+
+Dumps a Mifare Classic 1K card with a PN532 NFC module over I2C0 using Embassy, trying a list of well-known default keys per sector. Read-only. Wiring is the same as `pn532_uid_i2c`.
+
+```bash
+cargo run --example pn532_mifare_classic_i2c
+```
+
 ### SPI Display Examples
 
 #### zermatt
