@@ -53,6 +53,9 @@ onewire = { version = "0.4.0", features = ["defmt", "defmt-debug2format"] }
 dht-sensor = { version = "0.3.0", features = ["async", "defmt"] }
 embedded-hal = "1.0.0"
 pn532 = "0.5.0"
+heapless = "0.9"
+rnfc = { git = "https://github.com/melastmohican/rnfc", rev = "1750af264e6574aabb3542b9201ecdcfbe728c33" }
+rnfc-st25r39 = { git = "https://github.com/melastmohican/rnfc", rev = "1750af264e6574aabb3542b9201ecdcfbe728c33" }
 nb = "1.0.0"
 display-driver = { version = "0.1.0", features = ["embedded-graphics"] }
 display-driver-spi = "0.1.0"

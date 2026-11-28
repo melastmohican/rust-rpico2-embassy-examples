@@ -124,6 +124,49 @@ Dumps a Mifare Classic 1K card with a PN532 NFC module over I2C0 using Embassy, 
 cargo run --example pn532_mifare_classic_i2c
 ```
 
+#### st25r3916_uid_i2c
+
+Reads the UID, ATQA and SAK of an ISO14443A card with an M5Stack NFC Universal Unit (ST25R3916) over I2C0 using Embassy. The driver is `rnfc-st25r39`/`rnfc` from a fork of `embassy-rs/rnfc` ([melastmohican/rnfc](https://github.com/melastmohican/rnfc), branch `m5nfc-patches`). This example is configured for devices on `I2C0` with an address of `0x50`.
+
+```bash
+cargo run --example st25r3916_uid_i2c
+```
+
+**Wiring with Qwiic:**
+
+```
+     NFC unit -> RPi Pico 2
+----------    --------------
+GND (black) -> GND
+VCC (red)   -> 3.3V
+SCL (yellow)-> GPIO5 (Pin 7) (I2C0 SCL)
+SDA (blue)  -> GPIO4 (Pin 6) (I2C0 SDA)
+```
+
+The unit has no IRQ line, so the driver polls the chip's interrupt registers. Hold the card flat against the antenna. Checked with an NTAG215: `UID [04, 64, 31, 66, d3, 2a, 81] (7 bytes), ATQA 0x0044, SAK 0x00`.
+
+#### st25r3916_ntag_i2c
+
+Identifies an NTAG21x with the M5Stack NFC Universal Unit (ST25R3916) over I2C0 using Embassy: dumps the memory, decodes the NDEF records and runs `GET_VERSION`, `READ_SIG` and `READ_CNT`. Set `WRITE_URI` to `true` to write a URI record (overwrites the NDEF message). Wiring is the same as `st25r3916_uid_i2c`.
+
+```bash
+cargo run --example st25r3916_ntag_i2c
+```
+
+Writing needs the Type 2 WRITE patch in the `rnfc` fork: the tag answers with a 4-bit ACK that upstream reports as a receive error. Checked with an NTAG215: dump, NDEF URI decode, `GET_VERSION` and a write/read-back of the URI record all work. `READ_CNT` answers with a NAK on that tag, which is reported as `not readable`.
+
+#### st25r3916_emulate_ndef_i2c
+
+Makes the M5Stack NFC Universal Unit (ST25R3916) act as an NFC Forum Type 4 tag holding one NDEF URI record (`https://www.rust-lang.org`) over I2C0 using Embassy. A phone can read it, and write a new message to it. Wiring is the same as `st25r3916_uid_i2c`.
+
+```bash
+cargo run --example st25r3916_emulate_ndef_i2c
+```
+
+Open NFC Tools on the phone, tap Read, then hold the phone against the antenna. The example emulates for 30 s, prints the event log (state changes and every frame in and out, with timestamps), the number of frames answered and the NDEF message now in the file, then starts again. Start the scan before bringing the phone close, or an iPhone opens Wallet.
+
+The chip answers REQA and anticollision by itself. The firmware has about 5 ms per reply, so it drives the chip registers directly (`Raw::interface()` in the `rnfc` fork) and logs only after each round. This example is a folder (`examples/st25r3916_emulate_ndef_i2c/`) with `main.rs`, `listener.rs`, `isodep.rs`, `apps.rs` and `target.rs`; the state machine is ported from the `m5nfc-st25r3916-experiments` project. Checked with an iPhone and NFC Tools: the phone shows an ISO 7816 tag, serial `04:11:22:33:44:55:66`, size 18 bytes, writable, `Record 1 - https://www.rust-lang.org`. Writing from the phone to the tag has not been tried here.
+
 ### SPI Display Examples
 
 #### zermatt

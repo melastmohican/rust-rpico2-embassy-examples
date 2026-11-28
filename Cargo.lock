@@ -6538,6 +6538,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "rnfc"
+version = "0.1.0"
+source = "git+https://github.com/melastmohican/rnfc?rev=1750af264e6574aabb3542b9201ecdcfbe728c33#1750af264e6574aabb3542b9201ecdcfbe728c33"
+dependencies = [
+ "heapless 0.9.3",
+ "rnfc-traits",
+]
+
+[[package]]
+name = "rnfc-st25r39"
+version = "0.1.0"
+source = "git+https://github.com/melastmohican/rnfc?rev=1750af264e6574aabb3542b9201ecdcfbe728c33#1750af264e6574aabb3542b9201ecdcfbe728c33"
+dependencies = [
+ "embassy-futures",
+ "embassy-time",
+ "embedded-hal 1.0.0",
+ "embedded-hal-async",
+ "heapless 0.9.3",
+ "rnfc-traits",
+]
+
+[[package]]
+name = "rnfc-traits"
+version = "0.1.0"
+source = "git+https://github.com/melastmohican/rnfc?rev=1750af264e6574aabb3542b9201ecdcfbe728c33#1750af264e6574aabb3542b9201ecdcfbe728c33"
+
+[[package]]
 name = "rowan"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6775,6 +6802,7 @@ dependencies = [
  "embedded-hal-bus",
  "epdsi",
  "format_no_std",
+ "heapless 0.9.3",
  "hs3003",
  "lcd-async",
  "libm",
@@ -6786,6 +6814,8 @@ dependencies = [
  "panic-rtt-target",
  "pn532",
  "portable-atomic",
+ "rnfc",
+ "rnfc-st25r39",
  "rs-matter-embassy",
  "rtt-target",
  "slint",
