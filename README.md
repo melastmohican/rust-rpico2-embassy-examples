@@ -155,8 +155,19 @@ cargo run --example st25r3916_ntag_i2c
 
 Writing needs the Type 2 WRITE patch in the `rnfc` fork: the tag answers with a 4-bit ACK that upstream reports as a receive error. Checked with an NTAG215: dump, NDEF URI decode, `GET_VERSION` and a write/read-back of the URI record all work. `READ_CNT` answers with a NAK on that tag, which is reported as `not readable`.
 
-#### st25r3916_emulate_ndef_i2c
+#### st25r3916_mifare_classic_i2c
 
+Dumps a Mifare Classic 1K card with the M5Stack NFC Universal Unit (ST25R3916) over I2C0 using Embassy, trying a list of well-known default keys per sector. Read-only. Wiring is the same as `st25r3916_uid_i2c`.
+
+```bash
+cargo run --example st25r3916_mifare_classic_i2c
+```
+
+The ST25R3916 has no Mifare Classic engine, so the example brings its own software Crypto1 and drives the chip's registers directly (through `Raw::interface()`) for the anticollision, the three-pass authentication and the encrypted block reads. The parity bits of an encrypted frame are supplied by the firmware as a 9-bit-per-byte FIFO bitstream; received parity errors are expected there and the decrypted CRC decides.
+
+Checked with a Mifare Classic 1K (UID `50:61:78:58`, SAK 0x08, factory key): 16 of 16 sectors dumped, read-only.
+
+#### st25r3916_emulate_ndef_i2c
 Makes the M5Stack NFC Universal Unit (ST25R3916) act as an NFC Forum Type 4 tag holding one NDEF URI record (`https://www.rust-lang.org`) over I2C0 using Embassy. A phone can read it, and write a new message to it. Wiring is the same as `st25r3916_uid_i2c`.
 
 ```bash
