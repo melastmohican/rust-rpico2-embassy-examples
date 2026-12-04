@@ -460,6 +460,30 @@ Companion to `epdsi_ssd1680_gdem0213b74`: drives the panel's 4-level grayscale m
 cargo run --example epdsi_ssd1680_gdem0213b74_gray4
 ```
 
+#### epdsi_ssd1680_gdey0213b74
+
+Dalian Good Display GDEY0213B74 2.13" Monochrome (122×250, flex `FPC-A002`), the GDEM0213B74's successor, on `Ssd1680Controller`. Same three-phase content as the GDEM example. Needs `epdsi` 0.10.4 or later. Wiring: DESPI-C02, above.
+
+```bash
+cargo run --example epdsi_ssd1680_gdey0213b74
+```
+
+#### epdsi_ssd1680_gdey0213b74_gray4
+
+4-level grayscale (White/Light/Dark/Black) on the GDEY0213B74, using the same Adafruit_EPD-sourced `GRAY4` bundle as the GDEM0213B74. Wiring: DESPI-C02, above.
+
+```bash
+cargo run --example epdsi_ssd1680_gdey0213b74_gray4
+```
+
+#### epdsi_ssd1680_gdey0213b74_refresh_bench
+
+Times `Full`, `FastFull` and `Partial` on the GDEY0213B74. Each mode starts with an untimed clean `Full` refresh, then runs four timed updates that alternate two half-black/half-white frames, so ghosting from the previous frame is easy to see on video. Timings cover the `refresh()` call only. Wiring: DESPI-C02, above.
+
+```bash
+cargo run --example epdsi_ssd1680_gdey0213b74_refresh_bench
+```
+
 #### epdsi_ssd1680_gdey0266z90
 
 Good Display GDEY0266Z90 2.66" Tri-Color (Black/White/Red, 152×296), `Ssd1680Controller`. Demonstrates every refresh mode the SSD1680 exposes for a Tri-Color panel: `Full`, a partial window loop, `FastFull`, and `BaseMap`/`Partial` at their real (non-differential on colour glass) cost. Wiring: DESPI-C02, above.

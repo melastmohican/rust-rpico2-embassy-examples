@@ -2478,9 +2478,9 @@ dependencies = [
 
 [[package]]
 name = "epdsi"
-version = "0.10.2"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57a795b0de5b6b06eea688dfc57510b46f2fad7b8d2be78164d83a2fb094717d"
+checksum = "0e04fe43dc3c5931125db355fd1b2a8d18de28819967d9d1409ccd0ba48c9cfa"
 dependencies = [
  "defmt 1.0.1",
  "embedded-graphics-core",
