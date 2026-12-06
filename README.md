@@ -402,6 +402,31 @@ Good Display GDEY029F51H 2.9" Quad-Color (Black/White/Yellow/Red, 168×384), `Jd
 cargo run --example epdsi_jd79667_gdey029f51h
 ```
 
+#### epdsi_uc8179_gdey075t7
+
+Async twin of `uc8179_gdey075t7_epd` in `rust-rpico2-discovery`: the 7.5" 800x480 monochrome panel (Good Display `GDEY075T7`, here a SeekInk `HINK-T075A04-A0` module) on `Uc8179Controller`. Ten labelled screens: full, fast, base map, whole-frame partial, then six windowed partial updates with the logos swapping places. Needs `epdsi` 0.10.6 or later. Verified async on a Pico 2 (RP2350) on 5 Dec 2026. Wiring: DESPI-C02, above.
+
+```bash
+cargo run --example epdsi_uc8179_gdey075t7
+```
+
+#### epdsi_uc8179_gdey075t7_gray4
+
+The same panel in 4-level grayscale (`Uc8179RefreshMode::Gray4`), on the chip's built-in waveform. About 4 s per refresh. Needs `epdsi` 0.10.6 or later. Verified async on a Pico 2 on 5 Dec 2026.
+
+```bash
+cargo run --example epdsi_uc8179_gdey075t7_gray4
+```
+
+#### epdsi_uc8179_gdey075t7_macpaint
+
+Async twin of `uc8179_gdey075t7_macpaint`: the MacPaint canvas and the 361-point "hello" stroke on the 7.5" panel, drawn with windowed partial updates, 5 points per update (73 updates at about 850 ms each). Needs `epdsi` 0.10.6 or later. Verified async on a Pico 2 on 5 Dec 2026.
+
+```bash
+cargo run --release --example epdsi_uc8179_gdey075t7_macpaint
+```
+
+
 #### epdsi_jd79676_gdey0213f52
 
 Good Display GDEY0213F52 2.13" Quad-Color (Black/White/Yellow/Red, 122×250), `Jd79676Controller` (JD79676A). Same `FPC-J002` ribbon stamp as the GDEY0213F51 (JD79661); check the rear sticker (`0213SW-F52-B2`) to pick the right example. Full refresh takes about 11 s per the datasheet (15.9 s measured on an RP2040). Needs `epdsi` 0.7 or newer. Verified on a Pico 2 (RP2350). Before the refresh it reads the panel's `R70H` revision register and logs which unit it is. A second phase refreshes again with `Jd7966xRefreshMode::Fast` and logs both times; that phase needs `epdsi` 0.8.1 or later. Verified async on a Pico 2 (RP2350) with a Good Display unit on 12 Oct 2026: `R70H` read `89 02 01`, Full 15920 ms, Fast 10951 ms. Wiring: DESPI-C02, above.
