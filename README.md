@@ -37,6 +37,16 @@ cargo generate --git https://github.com/ImplFerris/pico2-template.git --name rus
 
 ### I2C Examples
 
+#### i2c_scan
+
+Scans both I2C buses (all 128 addresses) and logs the address of every device that ACKs, using the Embassy async framework.
+
+```bash
+cargo run --example i2c_scan
+```
+
+**Pins:** I2C0 = GPIO4 (SDA) / GPIO5 (SCL), I2C1 = GPIO2 (SDA) / GPIO3 (SCL). Connect any I2C device to either bus.
+
 #### hs3003_i2c
 
 Reads temperature and humidity from an HS3003 sensor using the Embassy async framework.
