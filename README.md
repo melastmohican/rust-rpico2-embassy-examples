@@ -74,6 +74,16 @@ The Renesas HS3003 is a high-performance temperature and humidity sensor:
 - 14-bit resolution for both measurements
 - Ultra-low power consumption
 
+#### modulino_thermo_v2_i2c
+
+Reads temperature and humidity from an Arduino Modulino Thermo V2 (boards marked V0.5 or later) using Embassy. V2 uses a GXHT30C, which speaks the Sensirion SHT3x protocol at I2C address `0x45`; V1 boards use an HS3003 at `0x44` (see `hs3003_i2c`). The example sends the single-shot command `0x2400`, waits 15 ms, reads 6 bytes and checks the CRC-8 of each word.
+
+```bash
+cargo run --example modulino_thermo_v2_i2c
+```
+
+**Wiring (Qwiic cable):** same as `hs3003_i2c` (I2C0: SDA = GPIO4, SCL = GPIO5).
+
 #### adxl345_i2c
 
 Reads accelerometer data from an ADXL345 sensor over I2C0 using Embassy.
