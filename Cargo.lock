@@ -3368,6 +3368,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "gxht30c"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c05400d035586fc4206de3b3fd0c5c2ed788689649ecbce99c09614ad320d21"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-async",
+ "maybe-async-cfg",
+]
+
+[[package]]
 name = "half"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3521,6 +3532,17 @@ checksum = "839e89662cf0f500a751e5a5466f8227fc6e2f1bf2dcc903ac8c11269d6e93ac"
 dependencies = [
  "embedded-hal 1.0.0",
  "embedded-hal-async",
+]
+
+[[package]]
+name = "hs3003"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01f1d2e64a2e41de2f7d43f4f4913f11a757f357735d95d6009331d7fbae9be0"
+dependencies = [
+ "embedded-hal 1.0.0",
+ "embedded-hal-async",
+ "maybe-async-cfg",
 ]
 
 [[package]]
@@ -4813,6 +4835,21 @@ dependencies = [
  "embedded-hal 1.0.0",
  "heapless 0.8.0",
  "nb 1.1.0",
+]
+
+[[package]]
+name = "modulino"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7a98c0f2def4ef60c0874b80f359499768861ef4bb9c480b7c9ca9046840b333"
+dependencies = [
+ "defmt 0.3.100",
+ "embedded-hal 1.0.0",
+ "embedded-hal-async",
+ "gxht30c",
+ "hs3003 0.3.0",
+ "libm",
+ "maybe-async-cfg",
 ]
 
 [[package]]
@@ -6803,11 +6840,12 @@ dependencies = [
  "epdsi",
  "format_no_std",
  "heapless 0.9.3",
- "hs3003",
+ "hs3003 0.2.0",
  "lcd-async",
  "libm",
  "micromath",
  "mipidsi",
+ "modulino",
  "nb 1.1.0",
  "onewire",
  "panic-probe",

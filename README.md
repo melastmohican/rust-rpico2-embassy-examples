@@ -74,15 +74,32 @@ The Renesas HS3003 is a high-performance temperature and humidity sensor:
 - 14-bit resolution for both measurements
 - Ultra-low power consumption
 
-#### modulino_thermo_v2_i2c
+#### modulino_*_i2c (Arduino Modulino boards, `modulino` 0.5 in async mode)
 
-Reads temperature and humidity from an Arduino Modulino Thermo V2 (boards marked V0.5 or later) using Embassy. V2 uses a GXHT30C, which speaks the Sensirion SHT3x protocol at I2C address `0x45`; V1 boards use an HS3003 at `0x44` (see `hs3003_i2c`). The example sends the single-shot command `0x2400`, waits 15 ms, reads 6 bytes and checks the CRC-8 of each word.
+One example per Modulino board, using the [`modulino`](https://crates.io/crates/modulino) crate with `default-features = false` (every driver on `embedded-hal-async`) and `I2c::new_async` at 100 kHz. Connect one board at a time to I2C0 (SDA = GPIO4, SCL = GPIO5) with a Qwiic cable.
+
+| Example | Board | What it does |
+| :--- | :--- | :--- |
+| `modulino_knob_i2c` | Knob | logs the value and the press |
+| `modulino_buttons_i2c` | Buttons | logs A, B, C and lights the LEDs |
+| `modulino_thermo_i2c` | Thermo | detects HS3003 (V1, 0x44) or SHT3x (V0.5 and later, 0x45), logs temperature and humidity |
+| `modulino_movement_i2c` | Movement | logs acceleration and angular velocity |
+| `modulino_distance_i2c` | Distance | interrupt-clear check (200 reads), then distances |
+| `modulino_light_i2c` | Light | reads back the gain and rate registers, logs lux and RGB |
+| `modulino_led_matrix_i2c` | LED matrix | 20 mode switches with a frame after each |
+| `modulino_pixels_i2c` | Pixels | red, green, blue, then a white chase |
+| `modulino_buzzer_i2c` | Buzzer | three notes, a steady tone, silence |
+| `modulino_vibro_i2c` | Vibro | gentle, strong, then a medium buzz stopped by `off()` |
+| `modulino_joystick_i2c` | Joystick | logs position and button |
+| `modulino_latch_relay_i2c` | LatchRelay | on, off, reading the state in between |
+| `modulino_hub_i2c` | Hub | finds a Knob behind one of the eight ports |
+| `modulino_motors_i2c` | Motors | speeds for motor A, B and both, telemetry |
 
 ```bash
-cargo run --example modulino_thermo_v2_i2c
+cargo run --release --example modulino_knob_i2c
 ```
 
-**Wiring (Qwiic cable):** same as `hs3003_i2c` (I2C0: SDA = GPIO4, SCL = GPIO5).
+Run on a Raspberry Pi Pico 2 in December 2026 (the Motors board had no external power, so only the bus path was checked).
 
 #### adxl345_i2c
 
