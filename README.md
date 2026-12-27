@@ -74,6 +74,25 @@ The Renesas HS3003 is a high-performance temperature and humidity sensor:
 - 14-bit resolution for both measurements
 - Ultra-low power consumption
 
+#### sht31_i2c
+
+Reads temperature, relative humidity and dew point from a Seeed Studio [Grove SHT31](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-SHT31.html) sensor using the Embassy async framework and the `embedded-sht3x` driver (`async` feature). The address is fixed at `0x44`. Port of `sht31_i2c` from `rust-rpico2-discovery`.
+
+```bash
+cargo run --example sht31_i2c
+```
+
+**Wiring (Qwiic adapter):**
+
+```
+     Sensor -> RPi Pico 2
+----------    --------------
+GND (black) -> GND
+VCC (red)   -> 3.3V
+SCL (yellow)-> GPIO5 (Pin 7) (I2C0 SCL)
+SDA (blue)  -> GPIO4 (Pin 6) (I2C0 SDA)
+```
+
 #### modulino_*_i2c (Arduino Modulino boards, `modulino` 0.5 in async mode)
 
 One example per Modulino board, using the [`modulino`](https://crates.io/crates/modulino) crate with `default-features = false` (every driver on `embedded-hal-async`) and `I2c::new_async` at 100 kHz. Connect one board at a time to I2C0 (SDA = GPIO4, SCL = GPIO5) with a Qwiic cable.
