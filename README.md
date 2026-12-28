@@ -114,6 +114,27 @@ SDA (blue)  -> GPIO4 (Pin 6) (I2C0 SDA)
 
 The SHT41 NAKs a read when no result is pending, so a read-probe scanner does not list it. This repo's `i2c_scan` probes writes and finds it at `0x44`.
 
+#### st25dv16k_i2c
+
+Talks to an [Adafruit ST25DV16K I2C RFID EEPROM](https://www.adafruit.com/product/4701) breakout (dynamic NFC tag, STEMMA QT / Qwiic) using the Embassy async framework. There is no driver crate for the chip, so the example carries a few async register helpers. It reads the identity registers (IC reference, UID, memory size), dumps and decodes the capability container and NDEF URI record in user memory, and watches `EH_CTRL_Dyn` to log when an RF field (a phone) appears. Set `WRITE_NDEF` to `true` to replace the NDEF record with `URI` from the I2C side; the tag ships with `http://www.st.com/st25`. Port of `st25dv16k_i2c` from `rust-rpico2-discovery`.
+
+```bash
+cargo run --example st25dv16k_i2c
+```
+
+**Addresses:** `0x53` user memory and dynamic registers, `0x57` system configuration. The product page also lists `0x2D`, which ACKs but is not described in the datasheet.
+
+**Wiring (Qwiic/STEMMA QT):**
+
+```
+     Tag    -> RPi Pico 2
+----------    --------------
+GND (black) -> GND
+VCC (red)   -> 3.3V
+SCL (yellow)-> GPIO5 (Pin 7) (I2C0 SCL)
+SDA (blue)  -> GPIO4 (Pin 6) (I2C0 SDA)
+```
+
 #### modulino_*_i2c (Arduino Modulino boards, `modulino` 0.5 in async mode)
 
 One example per Modulino board, using the [`modulino`](https://crates.io/crates/modulino) crate with `default-features = false` (every driver on `embedded-hal-async`) and `I2c::new_async` at 100 kHz. Connect one board at a time to I2C0 (SDA = GPIO4, SCL = GPIO5) with a Qwiic cable.
