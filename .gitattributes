@@ -1,2 +1,3 @@
 *.x linguist-vendored
 *.ld linguist-vendored
+examples/** -linguist-documentation
